@@ -1,0 +1,152 @@
+/* ───────── stage shell ───────── */
+.bs {
+  --warn: #fbbf24;
+  --lapel: #14a898;
+  --neck: #9fc0c6;
+  --shade: #b7d3d8;
+  --wire: #3a6b74;
+  display: flex; flex-direction: column;
+  flex: 1 0 auto; aspect-ratio: 16 / 10; min-height: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+.bs-view { position: relative; flex: 1; min-height: 0; }
+.bs-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block; font-family: "Inter", system-ui, sans-serif;
+}
+.bs-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.8rem 1.4rem; border-top: 1px solid var(--border);
+}
+.bs-cap {
+  display: flex; align-items: baseline; gap: 0.8rem;
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+}
+.bs-num { color: var(--accent); font-weight: 600; }
+.bs-txt { animation: capIn 0.5s var(--ease) backwards; }
+@keyframes capIn { from { opacity: 0; transform: translateY(6px); } }
+.bs-rail { list-style: none; display: flex; align-items: center; gap: 0.4rem; }
+.bs-rail li {
+  width: 6px; height: 6px; border-radius: 99px; background: var(--border);
+  transition: width 0.4s var(--ease), background 0.3s;
+}
+.bs-rail li.done { background: var(--muted); }
+.bs-rail li.on { width: 22px; background: var(--accent); }
+
+.bs.paused * { animation-play-state: paused !important; }
+
+/* ───────── colour helpers (theme only) ───────── */
+.f-accent { fill: var(--accent); } .f-text { fill: var(--text); } .f-muted { fill: var(--muted); }
+.f-bg { fill: var(--bg); } .f-s { fill: var(--surface); } .f-s2 { fill: var(--surface-2); }
+.f-warn { fill: var(--warn); } .f-lapel { fill: var(--lapel); } .f-neck { fill: var(--neck); } .f-shade { fill: var(--shade); }
+.s-accent { stroke: var(--accent); } .s-muted { stroke: var(--muted); } .s-bg { stroke: var(--bg); }
+.s-text { stroke: var(--text); } .s-line { stroke: var(--border); } .s-warn { stroke: var(--warn); } .s-wire { stroke: var(--wire); }
+.n { fill: none; }
+
+/* ───────── motion (transform + opacity only) ─────────
+   Rule: the base style is the FINAL state; keyframes only describe where it
+   starts (fill-mode: backwards). Reduced-motion therefore shows the end frame. */
+.bs-cam { transition: transform 0.9s var(--ease); }
+.head, .glint { transition: transform 0.6s var(--ease); }
+
+.a-pop  { animation: pop  0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards; }
+.a-fade { animation: fade 0.5s ease var(--d, 0s) backwards; }
+.a-rise { animation: rise 0.6s var(--ease) var(--d, 0s) backwards; }
+.a-draw { stroke-dasharray: 1; animation: draw 0.35s ease var(--d, 0s) backwards; }
+.a-dim  { animation: dim 0.4s ease var(--d, 0s) backwards; }
+@keyframes pop  { from { opacity: 0; transform: scale(0.6); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes dim  { from { opacity: 1; } }
+
+.bob { animation: bob 0.9s ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translateY(-0.7px); } }
+
+.mer { animation: mer 9s linear infinite; }
+@keyframes mer { from { transform: scaleX(1); } to { transform: scaleX(-1); } }
+
+.ring { opacity: 0; animation: ring 1.8s ease-out infinite; }
+@keyframes ring { from { opacity: 0.7; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+.pin { transition: opacity 0.6s ease; }
+.pin-taken { opacity: 0.5; }
+
+.steam { animation: steam 2.4s ease-in-out infinite; }
+@keyframes steam { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.6; } }
+
+/* selector hops A → C → B and rests on B (its base position) */
+.sel { animation: sel 1.6s ease-in-out var(--d, 0s) backwards; }
+@keyframes sel {
+  0%   { opacity: 0; transform: translateX(-76px); }
+  10%  { opacity: 1; transform: translateX(-76px); }
+  30%  { transform: translateX(-76px); }
+  48%  { transform: translateX(76px); }
+  68%  { transform: translateX(76px); }
+  90%, 100% { transform: translateX(0); }
+}
+
+/* problem card flies pin → screen (base position = destination) */
+.fly { animation: fly 1.25s cubic-bezier(0.45, 0.05, 0.2, 1) backwards; }
+@keyframes fly {
+  0%   { opacity: 0; transform: translate(calc(var(--sx) * 1px), calc(var(--sy) * 1px)) scale(0.2); }
+  14%  { opacity: 1; transform: translate(calc(var(--sx) * 1px), calc(var(--sy) * 1px)) scale(1); }
+  62%  { transform: translate(calc(var(--sx) * 0.4px), calc(var(--sy) * 0.4px - 50px)) scale(1) rotate(-4deg); }
+  100% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+}
+.cursor { opacity: 0; animation: cursor 1.25s ease backwards; }
+@keyframes cursor { 0%, 88% { opacity: 1; } 100% { opacity: 0; } }
+
+
+/* ───────── Drop B additions ───────── */
+.bs { --err: #f87171; }
+.f-err { fill: var(--err); } .s-err { stroke: var(--err); }
+.f-wire { fill: var(--wire); } .f-dim { fill: var(--dim); }
+.soft { fill-opacity: 0.14; stroke: var(--accent); stroke-opacity: 0.6; stroke-width: 1.2; }
+
+/* code "types" in: each token grows from its left edge */
+.a-type { animation: type 0.28s ease-out var(--d, 0s) backwards; }
+@keyframes type { from { opacity: 0; transform: scaleX(0); } }
+.caret { animation: caret 1s steps(2, start) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+
+/* a layer that is visible only during a window: --d start, --len length */
+.a-win { opacity: 0; animation: win var(--len, 1s) linear var(--d, 0s) backwards; }
+@keyframes win { 0% { opacity: 0; } 8%, 92% { opacity: 1; } 100% { opacity: 0; } }
+
+/* stack logos fly in and snap into place (base position = snapped) */
+.snap { animation: snap 0.7s cubic-bezier(0.34, 1.3, 0.64, 1) var(--d, 0s) backwards; }
+@keyframes snap {
+  from { opacity: 0; transform: translate(calc(var(--sx) * 1px), calc(var(--sy) * 1px)) scale(1.5); }
+}
+
+/* deploy bar fills from the left */
+.a-grow { animation: grow 1s ease-in-out var(--d, 0s) backwards; }
+@keyframes grow { from { transform: scaleX(0); } }
+
+/* design scene */
+.sketch { opacity: 0; animation: sketch 3.1s linear backwards; }
+@keyframes sketch { 0%, 84% { opacity: 1; } 100% { opacity: 0; } }
+.pen { animation: penpath 2.9s ease-in-out 0.1s backwards; }
+
+/* solved: ring bursts off the pin */
+.burst { opacity: 0; animation: burst 0.9s ease-out 0.1s backwards; }
+@keyframes burst { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bs * { animation: none !important; transition: none !important; }
+}
+
+/* desktop: the window is 30% smaller (same left edge as the name). Nothing inside changes. */
+@media (min-width: 861px) {
+  .bs { flex: 0 0 auto; width: 70%; }
+}
+
+/* mobile: full width, slimmer caption bar */
+@media (max-width: 860px) {
+  .bs-bar { padding: 0.6rem 1rem; }
+  .bs-cap { font-size: 0.64rem; gap: 0.6rem; }
+}

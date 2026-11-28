@@ -1,0 +1,10 @@
+// Fixed positions in the shared world (800 x 500 = the "home" camera view).
+export const EARTH = { cx: 135, cy: 135, r: 68 };
+const a = (-48 * Math.PI) / 180;
+export const PIN = { x: EARTH.cx + EARTH.r * Math.cos(a), y: EARTH.cy + EARTH.r * Math.sin(a) };
+export const BUST = { x: 330, y: 230, s: 3.2 };               // engineer placement
+export const HEAD = { x: BUST.x + 32 * BUST.s, y: BUST.y + 26 * BUST.s };
+export const SCREEN = { x: 540, y: 70, w: 295, h: 240 };      // floating laptop window
+export const SLOT = { x: SCREEN.x + 48, y: SCREEN.y + 78 };   // where the problem card pins
+export const LID = { x: 340, y: 396, w: 184, h: 44 };    // laptop lid (hides the torso)
+export const PHONE = { x: 1300, y: 250 };
