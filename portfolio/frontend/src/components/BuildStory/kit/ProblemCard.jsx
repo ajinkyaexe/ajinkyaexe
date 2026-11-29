@@ -1,4 +1,4 @@
-// The amber "problem" card (64 x 80), centred on x,y.
+// The blue "problem" card (64 x 80), centred on x,y.
 export default function ProblemCard({ x, y }) {
   return (
     <g transform={`translate(${x - 32} ${y - 40})`}>

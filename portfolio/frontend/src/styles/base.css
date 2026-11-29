@@ -1,14 +1,18 @@
 :root {
-  --bg: #0c1a1d;
-  --surface: #11262a;
-  --surface-2: #0e2024;
-  --border: #204147;
-  --grid: #173238;
-  --text: #e3f3f5;
-  --muted: #86a7ad;
-  --dim: #6c949b;
-  --ink: #0c1a1d;
-  --accent: #2dd4bf;
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --surface-2: #e6ecf3;
+  --border: #d5dde8;
+  --grid: #d5dde8;
+  --text: #0f1b2d;
+  --muted: #5b6b80;
+  --dim: #5b6b80;
+  --ink: #0f1b2d;
+  --accent: #2f6fed;
+  --on-accent: #ffffff;
+  --accent-soft: rgba(47, 111, 237, 0.1);
+  --accent-border: rgba(47, 111, 237, 0.35);
+  --error: #b42318;
   --edge: clamp(1.5rem, 5vw, 4rem);
   --radius: 28px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -86,10 +90,10 @@ body {
   position: fixed; top: 1.5rem; left: var(--edge);
   display: flex; gap: 2rem;
   padding: 0.35rem 1.5rem;
-  background: rgba(17, 38, 42, 0.94);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--border);
   border-radius: 999px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 24px rgba(15, 27, 45, 0.08);
   z-index: 10;
 }
 .nav-btn {

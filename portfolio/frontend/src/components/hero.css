@@ -6,10 +6,10 @@
 .hero {
   --name-indent: 5.2rem; /* fallback only, used until Navbar.jsx measures the real gap */
   max-width: 1800px;
-  min-height: 100vh;
+  min-height: 0;
   padding: 6.5rem calc(var(--edge) + 1rem) 3rem var(--name-x, calc(var(--edge) + var(--name-indent)));
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-columns: minmax(max-content, 45.2%) minmax(0, 1fr);
   gap: 3rem;
   align-items: stretch;
 }
@@ -21,7 +21,7 @@
   font-weight: 700; line-height: 1.02; letter-spacing: -0.03em;
 }
 
-/* name animation: each letter loses a wedge, then refills with a teal shine.
+/* name animation: each letter loses a wedge, then refills with a blue shine.
    Only starts once the page is ready; the delay (--d) staggers the letters into a wave. */
 .gn-word { display: inline-block; white-space: nowrap; }
 .gn {
@@ -41,7 +41,7 @@
 @keyframes gnBreak {
   0%, 36%      { clip-path: var(--full); color: var(--text); }
   38.5%, 49%   { clip-path: var(--bite); }                     /* wedge drops out */
-  58%          { clip-path: var(--full); color: var(--accent); } /* refills, glowing teal */
+  58%          { clip-path: var(--full); color: var(--accent); } /* refills with the theme accent */
   68%, 100%    { clip-path: var(--full); color: var(--text); }   /* shine fades */
 }
 @media (prefers-reduced-motion: reduce) { .gn { animation: none !important; } }
@@ -55,73 +55,105 @@
 /* View work + social icons */
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 0.4rem; }
 .hero-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
   height: 2.5rem; padding: 0 1.5rem;
-  border-radius: 999px; border: 1px solid var(--border);
+  border-radius: 999px; border: 1.4px solid var(--border);
   background: none; color: var(--text); font: inherit;
   font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
-  cursor: pointer; transition: background 0.3s, color 0.3s;
+  cursor: pointer; text-decoration: none; transition: background 0.3s, color 0.3s;
 }
-.hero-cta:hover { background: var(--accent); color: var(--ink); }
+.hero-cta:hover { background: var(--accent); color: var(--on-accent); }
 .socials { list-style: none; display: flex; gap: 0.6rem; }
 .social {
   width: 2.5rem; height: 2.5rem; border-radius: 50%;
   display: grid; place-items: center;
-  border: 1px solid var(--border); color: var(--muted);
+  border: 1.4px solid var(--border); color: var(--muted);
   transition: color 0.3s, border-color 0.3s;
 }
 .social svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
 .social:hover, .social:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
 
-/* right column: stacked cards, same width and edges */
-.hero-right { display: flex; flex-direction: column; gap: 1.2rem; min-width: 0; }
-.edu-card, .skills-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
-  padding: 1.8rem 2.4rem 1.2rem;
+/* open skills index */
+.hero-right { display: flex; min-width: 0; }
+.skills-index {
+  position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0;
+  padding-left: 2rem;
 }
-.edu-card .eyebrow, .skills-card .eyebrow { margin-bottom: 0.6rem; }
-
-/* education + skills share one title size and the same label/value rows */
-.edu-degree, .skills-title {
-  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
-  letter-spacing: -0.02em;
-  margin-bottom: 1rem;
+.skills-index::before, .skills-index::after {
+  content: ""; position: absolute; left: 0; top: 0;
 }
-.skills-title { font-weight: 700; }
-.edu-degree { font-weight: 600; }
-.edu-val { padding-top: 0.2rem; font-size: 0.82rem; font-weight: 500; line-height: 1.5; }
-
-.skills-row {
-  display: grid; grid-template-columns: 120px 1fr; gap: 0.8rem; align-items: start;
-  padding: 0.65rem 0; border-top: 1px solid var(--border);
+.skills-index::before { bottom: 0; border-left: 1px solid var(--border); }
+.skills-index::after { height: 48px; border-left: 2px solid var(--accent); }
+.skills-index-header { margin-bottom: 0.8rem; }
+.skills-index-header .eyebrow { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.25em; }
+.skills-index-title {
+  margin-top: 0.55rem;
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: var(--ink);
 }
-.skills-label {
-  padding-top: 0.3rem;
-  font-size: 0.62rem; font-weight: 600; line-height: 1.4;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim);
+.skills-index-list {
+  position: relative; list-style: none; display: flex; flex: 1; flex-direction: column; min-height: 0;
 }
-.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.chip {
-  padding: 0.2rem 0.6rem; border-radius: 999px;
-  background: var(--surface-2); border: 1px solid var(--border);
-  font-size: 0.72rem; font-weight: 500; color: var(--text);
+.skills-index-list::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: auto; right: 0;
+  border-left: 2px solid var(--accent);
 }
-
+.skills-index-row {
+  position: relative;
+  display: grid; flex: 1; grid-template-columns: clamp(9rem, 12vw, 14rem) minmax(0, 1fr);
+  align-items: center; justify-content: space-between; gap: 1.2rem;
+  min-height: 0; margin-left: -2rem; padding: 0.9rem 0 0.9rem 2rem;
+}
+.skills-index-row::before {
+  content: ""; position: absolute; top: 50%; left: 0; right: auto; z-index: 1;
+  width: 1px; height: 24px; background: var(--accent); opacity: 0.75;
+  transform: translateY(-50%);
+  transition: height 0.4s ease-out;
+}
+.skills-index-row:hover::before { height: 100%; }
+.skills-index-domain {
+  font-size: clamp(0.72rem, 0.85vw, 0.88rem); font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+}
+.skills-index-chips {
+  display: flex; flex-wrap: wrap; align-content: center;
+  list-style: none; min-width: 0; color: var(--ink);
+}
+.skills-index-chip {
+  display: inline-flex; align-items: baseline; color: var(--ink); font-size: clamp(0.85rem, 1vw, 1rem);
+  font-weight: 500; line-height: 1.6;
+}
+.skills-index-chip:not(:last-child)::after {
+  content: "·"; display: inline; margin: 0 0.55em; color: var(--muted);
+}
 /* mobile / tablet: back to the normal page edge, with tighter spacing */
 @media (max-width: 860px) {
   .hero {
-    grid-template-columns: 1fr; gap: 1.4rem; min-height: 0;
+    grid-template-columns: 1fr; gap: 0;
     padding: 5.2rem var(--edge) 2rem;
   }
-  .hero-left { gap: 1.2rem; }
+  .hero-left { gap: 1.2rem; width: auto; }
   .hero-id { gap: 0.8rem; }
-  .hero-right { gap: 0.9rem; }
+  .skills-index {
+    margin-top: 1.8rem; padding: 1.4rem 0 0 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+  .skills-index::before { top: 0; bottom: 0; border: 0; border-left: 1px solid var(--border); }
+  .skills-index::after { top: 1.46rem; }
+  .skills-index-header { margin-bottom: 0.5rem; }
+  .skills-index-list { flex: 0 0 auto; }
+  .skills-index-list::before { left: auto; right: 0; }
+  .skills-index-row {
+    flex: 0 0 auto; grid-template-columns: 1fr; gap: 0.3rem;
+    margin-left: -0.9rem; padding: 0.7rem 0 0.7rem 0.9rem;
+  }
+  .skills-index-domain { font-size: 0.72rem; }
+}
+@media (min-width: 861px) {
+  .hero-left { justify-content: space-between; }
+  .hero-left > .bs { width: 90%; align-self: flex-end; }
 }
 @media (max-width: 520px) {
-  .edu-card, .skills-card { padding: 1.2rem 1.15rem 0.5rem; border-radius: 22px; }
-  .edu-degree, .skills-title { margin-bottom: 0.5rem; }
-  .skills-row { grid-template-columns: 1fr; gap: 0.3rem; padding: 0.5rem 0; }
-  .skills-label { padding-top: 0; }
+  .skills-index-row { padding-top: 0.7rem; padding-bottom: 0.7rem; }
 }

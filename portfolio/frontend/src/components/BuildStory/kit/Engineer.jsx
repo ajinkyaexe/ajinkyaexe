@@ -12,11 +12,11 @@ const POSES = {
 export default function Engineer({ pose = "idle" }) {
   const p = POSES[pose] ?? POSES.idle;
   return (
-    <g>
+    <g className="engineer">
       {/* blazer, shirt, tie, lapels */}
       <path d="M3 63 L8 52 L22 46 L42 46 L56 52 L61 63 Z" className="f-accent" />
-      <path d="M26 46 L32 58 L38 46 Z" className="f-text" />
-      <path d="M30.7 47.5 H33.3 L34 54 L32 58.5 L30 54 Z" className="f-bg" />
+      <path d="M26 46 L32 58 L38 46 Z" className="f-s" />
+      <path d="M30.7 47.5 H33.3 L34 54 L32 58.5 L30 54 Z" className="f-text" />
       <path d="M26 46 L32 61 L22 63 L16 51 Z" className="f-lapel" />
       <path d="M38 46 L32 61 L42 63 L48 51 Z" className="f-lapel" />
 
@@ -25,18 +25,18 @@ export default function Engineer({ pose = "idle" }) {
         <g transform="translate(32 41)">
           <g className="head" style={{ transform: `rotate(${p.rot}deg)` }}>
             <g transform="translate(-32 -41)">
-              <path d="M20.5 18 H43.5 V29 L37 39 L32 40.5 L27 39 L20.5 29 Z" className="f-text" />
+              <path d="M20.5 18 H43.5 V29 L37 39 L32 40.5 L27 39 L20.5 29 Z" className="f-s" />
               <path d="M43.5 29 L37 39 L32 40.5 L35 33 Z" className="f-shade" />
-              <path d="M19 25 L19 15 L25 9 L38 7.5 L46 13 L45 25 L43 20 L34 17 L26 19.5 L21 25 Z" className="f-muted" />
+              <path d="M19 25 L19 15 L25 9 L38 7.5 L46 13 L45 25 L43 20 L34 17 L26 19.5 L21 25 Z" className="f-text" />
               {/* glasses */}
-              <path d="M21.5 23.5 H31 L30 30.5 H23.5 Z" className="f-bg" />
-              <path d="M33 23.5 H42.5 L40.5 30.5 H34 Z" className="f-bg" />
-              <path d="M30.6 25 H33.4" className="n s-bg" strokeWidth="1.8" />
+              <path d="M21.5 23.5 H31 L30 30.5 H23.5 Z" className="f-text" />
+              <path d="M33 23.5 H42.5 L40.5 30.5 H34 Z" className="f-text" />
+              <path d="M30.6 25 H33.4" className="n s-text" strokeWidth="1.8" />
               <g className="glint" style={{ transform: `translate(${p.look * 1.2}px, 0px)` }}>
-                <path d="M24 25.2 L27.5 25.2 L26 28.8 L24.2 28.8 Z" className="f-accent" opacity=".7" />
-                <path d="M35.5 25.2 L39 25.2 L37.6 28.8 L35.7 28.8 Z" className="f-accent" opacity=".7" />
+                <path d="M24 25.2 L27.5 25.2 L26 28.8 L24.2 28.8 Z" className="f-glint" opacity=".9" />
+                <path d="M35.5 25.2 L39 25.2 L37.6 28.8 L35.7 28.8 Z" className="f-glint" opacity=".9" />
               </g>
-              <path d="M29 35 H35" className="n s-bg" strokeWidth="1.7" strokeLinecap="round" />
+              <path d="M29 35 H35" className="n s-text" strokeWidth="1.7" strokeLinecap="round" />
 
               {p.hand === "chin" && (
                 <g>

@@ -1,17 +1,24 @@
 /* ───────── stage shell ───────── */
 .bs {
-  --warn: #fbbf24;
-  --lapel: #14a898;
-  --neck: #9fc0c6;
-  --shade: #b7d3d8;
-  --wire: #3a6b74;
+  --warn: var(--accent);
+  --lapel: var(--accent);
+  --neck: #5b6b80;
+  --shade: #d5dde8;
+  --wire: #5b6b80;
   display: flex; flex-direction: column;
   flex: 1 0 auto; aspect-ratio: 16 / 10; min-height: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 10px 28px rgba(15, 27, 45, 0.08);
   overflow: hidden;
+}
+.engineer {
+  --lapel: #1f55c4;
+  --neck: #c5d0df;
+  --shade: #d5dde8;
+  --wire: #b9c6d8;
+  --glint: #7aa2ff;
 }
 .bs-view { position: relative; flex: 1; min-height: 0; }
 .bs-svg {
@@ -42,6 +49,7 @@
 /* ───────── colour helpers (theme only) ───────── */
 .f-accent { fill: var(--accent); } .f-text { fill: var(--text); } .f-muted { fill: var(--muted); }
 .f-bg { fill: var(--bg); } .f-s { fill: var(--surface); } .f-s2 { fill: var(--surface-2); }
+.f-glint { fill: var(--glint); }
 .f-warn { fill: var(--warn); } .f-lapel { fill: var(--lapel); } .f-neck { fill: var(--neck); } .f-shade { fill: var(--shade); }
 .s-accent { stroke: var(--accent); } .s-muted { stroke: var(--muted); } .s-bg { stroke: var(--bg); }
 .s-text { stroke: var(--text); } .s-line { stroke: var(--border); } .s-warn { stroke: var(--warn); } .s-wire { stroke: var(--wire); }
@@ -102,7 +110,7 @@
 
 
 /* ───────── Drop B additions ───────── */
-.bs { --err: #f87171; }
+.bs { --err: var(--error); }
 .f-err { fill: var(--err); } .s-err { stroke: var(--err); }
 .f-wire { fill: var(--wire); } .f-dim { fill: var(--dim); }
 .soft { fill-opacity: 0.14; stroke: var(--accent); stroke-opacity: 0.6; stroke-width: 1.2; }

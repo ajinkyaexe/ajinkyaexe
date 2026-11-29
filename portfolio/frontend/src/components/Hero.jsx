@@ -1,12 +1,8 @@
-import EducationCard from "./EducationCard";
 import SkillsCard from "./SkillsCard";
 import SocialLinks from "./SocialLinks";
 import GlassName from "./GlassName";
 import BuildStory from "./BuildStory/BuildStory";
 import "./hero.css";
-
-const goWork = () =>
-  document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
 
 export default function Hero({ ready }) {
   return (
@@ -21,7 +17,12 @@ export default function Hero({ ready }) {
           </p>
           <div className="hero-rule reveal" style={{ "--d": "0.5s" }}></div>
           <div className="hero-actions reveal" style={{ "--d": "0.7s" }}>
-            <button className="hero-cta" onClick={goWork}>View work ↓</button>
+            <a className="hero-cta" href="/ajinkya-cv-pf.pdf" download="Ajinkya's CV.pdf">
+              Download CV
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+              </svg>
+            </a>
             <SocialLinks />
           </div>
         </div>
@@ -30,7 +31,6 @@ export default function Hero({ ready }) {
       </div>
 
       <div className="hero-right">
-        <EducationCard />
         <SkillsCard />
       </div>
     </section>

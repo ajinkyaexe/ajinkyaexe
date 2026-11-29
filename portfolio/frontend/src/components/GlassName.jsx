@@ -1,5 +1,5 @@
 // The name, letter by letter. Each letter "breaks" (a wedge of it drops out), then
-// refills with a teal shine. The wave moves through the name; the pattern repeats.
+// refills with a blue shine. The wave moves through the name; the pattern repeats.
 // All motion is CSS (see .gn in hero.css). Tune: the 6s loop and 0.31s step there / below.
 const BITES = ["t", "l", "b", "r", "tl", "br", "lr", "tb"];
 const ORDER = [0, 3, 6, 1, 5, 2, 7, 4]; // which wedge each letter loses, in turn

@@ -1,4 +1,4 @@
-// state: problem (amber, pulsing) | taken (dimmed) | solved (teal check)
+// state: problem (blue, pulsing) | taken (dimmed) | solved (blue check)
 export default function Pin({ x, y, state }) {
   return (
     <g transform={`translate(${x} ${y})`}>

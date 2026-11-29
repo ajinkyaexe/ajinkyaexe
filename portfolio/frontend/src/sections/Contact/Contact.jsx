@@ -27,7 +27,7 @@ export default function Contact() {
     const email = String(fd.get("from_email") || "").trim();
     const message = String(fd.get("message") || "").trim();
     if (!email && !message) {
-      setHint("Nothing is mandatory, but please add a message or your email.");
+      setHint("Please add a message or your email.");
       return;
     }
     setHint("");
@@ -44,7 +44,7 @@ export default function Contact() {
         SERVICE,
         TEMPLATE,
         {
-          to_email: TO || "ajinkyadarekar528@gmail.com",
+          to_email: TO ,
           from_email: email || "not provided",
           reply_to: email,
           message: message || "(no message)",
@@ -63,21 +63,20 @@ export default function Contact() {
     <section id="contact" className="contact">
       <div className="contact-inner">
         <p className="eyebrow">Contact</p>
-        <h2 className="contact-title">Let’s talk</h2>
+        <h2 className="contact-title">Reach Out</h2>
         <p className="contact-sub">
-          A project, a question, or just a hello. Leave a note below. Everything is optional,
-          add your email only if you would like a reply.
+          Have a project, a role or a question? 
         </p>
 
         <form className="contact-card" ref={formRef} onSubmit={onSubmit} noValidate={false}>
           <label className="field">
-            <span className="field-label">Your email</span>
+            <span className="field-label">Email (Optional)</span>
             <input type="email" name="from_email" placeholder="you@example.com" autoComplete="email" maxLength={160} />
           </label>
 
           <label className="field">
             <span className="field-label">Message</span>
-            <textarea name="message" rows={5} placeholder="What would you like to tell me?" maxLength={2000} />
+            <textarea name="message" rows={5} placeholder="Hi there!" maxLength={2000} />
           </label>
 
           {/* honeypot: hidden from people, bots tend to fill it */}
@@ -89,7 +88,7 @@ export default function Contact() {
             </button>
             <p className={`form-msg ${status}`} role="status" aria-live="polite">
               {hint ||
-                (status === "sent" && "Thank you, your message is on its way.") ||
+                (status === "sent" && "Thank you, I will get back to you soon.") ||
                 (status === "error" && "Something went wrong. Please try again in a moment.") ||
                 (status === "setup" && "The form isn’t connected yet: add your EmailJS keys to .env.")}
             </p>

@@ -1,2 +1,26 @@
-portfolio link : ajinkyatech.in
+Live Site : ajinkyatech.in
 
+=== VERSION 1 : dark teal theme ===
+Theme   : dark teal (#0c1a1d background, #2dd4bf accent), Inter + Space Grotesk (name only)
+Sections: Loader (WELCOME) > Home > Work > Contact. Floating navbar, top left.
+Home    : animated name (letters break and refill), role, View work button, social icons
+          (LinkedIn, GitHub, X), SDLC story animation window (spot problem to ship, loop),
+          Education card, Skills card.
+Work    : 4 projects (NearMe, Drone Scan, FastFwd, PDF to Audiobook). List on the left,
+          live preview on the right, loading message, one status dot, expand button,
+          "Detailed write-up" per project, template folder for new projects.
+Contact : EmailJS form (message + email), keys in .env, spam honeypot.
+Stack   : React + Vite, plain CSS, inline SVG animation, EmailJS, Render-hosted previews.
+Mobile  : tighter spacing on cards and Work.
+Animation : a looping SDLC story of about 26 seconds, shown in a window under the name. It runs: spot a problem on a wireframe Earth, weigh Way A/B/C, drag the problem card to my screen, gather requirements, sketch the design on a phone, write code (logos, compile error fixed), test and deploy to a live URL with 3 users, then the pin turns teal for "solved".
+Built with inline SVG and CSS (transform and opacity only): one engineer character with 6 poses, a camera that pans between scenes, a caption and progress rail, and an editable timeline in script.js (8 scenes, one file each).
+It pauses when off-screen or when the tab is hidden, shows one still frame with reduced motion, and the window is 70% of its column width on desktop.
+
+=== VERSION 2 : light mist theme ===
+- Theme changed to Mist light (#eef2f7 background, #0f1b2d ink, #2f6fed blue accent).
+- New favicon and apple-touch icon in the new colors.
+- Education card removed.
+- Skills card replaced by an open domain index: no box, plain text skills with dots between,
+  blue rule on every row, closing line, clear separation from the animation on mobile.
+- New loader: blue line draws, Explore / Understand / Create switch on, shutter opens.
+- Contact content rewritten: message required, email optional, new status messages.

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const ITEMS = [
-  { id: "home", label: "Home" },
-  { id: "work", label: "Work" },
-  { id: "contact", label: "Contact" },
+  { id: "home", label: "Home", scrollTarget: "#home" },
+  { id: "work", label: "Work", scrollTarget: "#work .work-head" },
+  { id: "contact", label: "Contact", scrollTarget: "#contact .contact-inner" },
 ];
 
 export default function Navbar() {
@@ -70,7 +70,19 @@ export default function Navbar() {
 
   const go = (i) => {
     setActive(i);
-    document.getElementById(ITEMS[i].id)?.scrollIntoView({ behavior: "smooth" });
+    const target = document.querySelector(ITEMS[i].scrollTarget);
+    if (!target) return;
+    if (i === 0) {
+      target.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
+    const navBottom = navRef.current?.getBoundingClientRect().bottom ?? 0;
+    const targetTop = target.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({
+      top: targetTop - navBottom - 16,
+      behavior: "smooth",
+    });
   };
 
   return (

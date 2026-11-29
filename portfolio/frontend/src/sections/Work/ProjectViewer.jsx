@@ -149,9 +149,11 @@ export default function ProjectViewer({ project }) {
 
         {details && (
           <>
-            <button className="btn more-btn" aria-expanded={open} onClick={toggleDetails}>
-              {open ? "Hide write-up ↑" : "Detailed write-up ↓"}
-            </button>
+            <div className="more-toggle">
+              <button className="btn more-btn" aria-expanded={open} onClick={toggleDetails}>
+                {open ? "Hide write-up ↑" : "Detailed write-up ↓"}
+              </button>
+            </div>
 
             <div className={`more ${open ? "open" : ""}`} ref={moreRef} aria-hidden={!open}>
               <div className="more-inner">

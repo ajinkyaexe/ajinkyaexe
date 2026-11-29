@@ -1,0 +1,97 @@
+/* Loader: a ruled line draws across the page while three words switch on
+   (Explore, Understand, Create), then the page opens along that line like a shutter.
+   Uses your theme variables: --bg --text --muted --border --grid --accent --ease --edge.
+   Motion = transform + opacity only. */
+.ld {
+  --ld-pale: var(--border);
+  --ld-x: var(--name-x, calc(var(--edge) + 5.2rem)); /* words start where the hero name starts */
+  --ld-t0: 0.3s;      /* when the first word switches on */
+  --ld-step: 0.45s;   /* gap between words */
+  position: fixed; inset: 0; z-index: 9999;
+  font-family: "Inter", system-ui, sans-serif;
+}
+.ld.out { pointer-events: none; }
+
+/* shutter halves */
+.ld-half {
+  position: absolute; left: 0; right: 0; height: 50%;
+  overflow: hidden; background: var(--bg);
+  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.ld-half.top { top: 0; }
+.ld-half.bot { bottom: 0; }
+.ld.out .ld-half.top { transform: translateY(-101%); }
+.ld.out .ld-half.bot { transform: translateY(101%); }
+
+/* each half draws the full-height grid, so the lines match across the seam and the page behind */
+.ld-grid {
+  position: absolute; left: 0; right: 0; height: 200%;
+  background:
+    radial-gradient(ellipse 75% 75% at 50% 50%, transparent 45%, var(--bg) 100%),
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: auto, 40px 40px, 40px 40px;
+}
+.ld-half.top .ld-grid { top: 0; }
+.ld-half.bot .ld-grid { bottom: 0; }
+
+/* the ruled seam: grey track + blue line that draws left to right */
+.ld-seam { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--border); transition: opacity 0.3s; }
+.ld-seam i {
+  position: absolute; left: 0; right: 0; top: -0.5px; height: 2px;
+  background: var(--accent); transform-origin: left center;
+  animation: ldDraw 1.5s cubic-bezier(0.65, 0, 0.35, 1) var(--ld-t0) backwards;
+}
+.ld.out .ld-seam { opacity: 0; }
+
+/* text sits above the seam (words) and below it (counter) */
+.ld-core { position: absolute; left: var(--ld-x); bottom: calc(50% + 1.5rem); transition: opacity 0.35s, transform 0.35s; }
+.ld-low  { position: absolute; left: var(--ld-x); top: calc(50% + 1.3rem); display: flex; align-items: baseline; gap: 1.2rem; transition: opacity 0.35s; }
+.ld.out .ld-core { opacity: 0; transform: translateY(-10px); }
+.ld.out .ld-low { opacity: 0; }
+
+.ld-eyebrow {
+  display: flex; overflow: hidden; margin-bottom: 1.1rem;
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.32em; color: var(--muted);
+}
+.ld-eyebrow span { display: inline-block; animation: ldRise 0.6s var(--ease) calc(0.05s + var(--i) * 0.05s) backwards; }
+
+.ld-steps { list-style: none; display: grid; gap: 0.1rem; }
+.ld-row { display: grid; grid-template-columns: 3rem auto; align-items: center; }
+.ld-n {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; color: var(--accent);
+  animation: ldFade 0.4s ease calc(var(--ld-t0) + var(--i) * var(--ld-step) + 0.35s) backwards;
+}
+.ld-wm { overflow: hidden; padding: 0.04em 0 0.1em; }
+.ld-w {
+  display: block;
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  font-weight: 700; line-height: 1.04; letter-spacing: -0.03em;
+  font-size: clamp(2rem, min(6.2vw, 9vh), 4.8rem);
+  color: var(--text);
+  animation: ldWord 0.75s var(--ease) calc(var(--ld-t0) + var(--i) * var(--ld-step)) backwards;
+}
+
+/* counter 01 / 03 -> 03 / 03, and the small caption */
+.ld-count { display: grid; font-family: "Space Grotesk", "Inter", system-ui, sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; color: var(--text); }
+.ld-c { grid-area: 1 / 1; opacity: 0; animation: ldCount var(--ld-step) linear calc(var(--ld-t0) + var(--i) * var(--ld-step)) backwards; }
+.ld-c:last-child { opacity: 1; animation: ldFade 0.3s ease calc(var(--ld-t0) + 2 * var(--ld-step)) backwards; }
+.ld-cap { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+
+@keyframes ldRise  { from { transform: translateY(110%); } }
+@keyframes ldFade  { from { opacity: 0; } }
+@keyframes ldDraw  { from { transform: scaleX(0); } }
+@keyframes ldWord  {
+  0%   { transform: translateY(105%); color: var(--ld-pale); }
+  45%  { transform: translateY(0);    color: var(--ld-pale); }
+  100% { transform: translateY(0);    color: var(--text); }
+}
+@keyframes ldCount { 0% { opacity: 0; } 15%, 85% { opacity: 1; } 100% { opacity: 0; } }
+
+@media (max-width: 860px) { .ld { --ld-x: var(--edge); } }
+
+/* reduced motion: show the finished state, just a quick fade out */
+@media (prefers-reduced-motion: reduce) {
+  .ld *, .ld *::before { animation: none !important; }
+  .ld-half { transition: none; }
+}

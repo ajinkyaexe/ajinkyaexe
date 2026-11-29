@@ -10,11 +10,11 @@ export default function Work() {
 
   return (
     <section id="work" className="work">
-      <header className="work-head">
+      <header className="work-head reveal" style={{ "--d": "1s" }}>
         <p className="eyebrow">Selected work</p>
         <h2 className="work-title">Projects</h2>
       </header>
-      <div className="work-grid">
+      <div className="work-grid reveal" style={{ "--d": "1.2s" }}>
         <ProjectList projects={projects} activeId={activeId} onSelect={setActiveId} />
         {/* key remounts the viewer, which destroys the previous iframe */}
         {project && <ProjectViewer key={project.id} project={project} />}

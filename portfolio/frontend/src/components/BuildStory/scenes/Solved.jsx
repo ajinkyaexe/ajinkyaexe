@@ -1,4 +1,4 @@
-// 8. Problem solved: back at the Earth, the pin turns teal. Same pose I started in.
+// 8. Problem solved: back at the Earth, the pin turns blue. Same pose I started in.
 import Pop from "../kit/Pop";
 import { PIN, HEAD } from "../kit/geo";
 
